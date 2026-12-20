@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Adib Chabani — AMOA · Salesforce · IA</title>
+<title>Adib Chabani — Business Analyst / Project Manager · Banking &amp; IT</title>
+<meta name="description" content="Adib Chabani — Business Analyst / Project Manager, Banking &amp; IT. 5+ years of IT projects in banking and large corporates.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -257,10 +258,22 @@ nav::after {
   font-style: italic;
   color: var(--muted2);
   max-width: 700px;
-  margin-bottom: 3rem;
+  margin-bottom: 1rem;
   opacity: 0;
   animation: fadeUp 0.8s 0.7s ease forwards;
   line-height: 1.5;
+}
+
+.hero-summary {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--muted2);
+  max-width: 720px;
+  margin-bottom: 3rem;
+  line-height: 1.6;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.78s ease forwards;
 }
 
 .hero-meta {
@@ -849,6 +862,26 @@ nav::after {
   padding-left: 0.5rem;
 }
 
+
+/* LANGUAGE TOGGLE */
+.lang-toggle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--muted2);
+  padding: 0.55rem 0.9rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.lang-toggle:hover { border-color: var(--gold3); color: var(--gold); }
+
+/* odd last card spans the full row (7 experience cards) */
+.exp-grid > .exp-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
 /* DIVIDER FULL */
 .full-divider {
   border: none;
@@ -975,7 +1008,9 @@ footer {
   .hero-eyebrow { font-size: 0.6rem; letter-spacing: 0.14em; margin-bottom: 1.25rem; }
   .hero-eyebrow::before { width: 24px; flex-shrink: 0; }
   .hero-name { font-size: clamp(2.6rem, 14vw, 4.5rem); letter-spacing: 0.02em; margin-bottom: 1.25rem; }
-  .hero-tagline { font-size: 1.05rem; margin-bottom: 2rem; }
+  .hero-tagline { font-size: 1.05rem; margin-bottom: 0.75rem; }
+  .hero-summary { font-size: 0.95rem; margin-bottom: 2rem; }
+  .lang-toggle { padding: 0.45rem 0.6rem; font-size: 0.6rem; letter-spacing: 0.1em; }
   .hero-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; margin-bottom: 2rem; }
   .meta-value { font-size: 0.95rem; line-height: 1.4; }
   .hero-actions { flex-direction: column; gap: 0.75rem; }
@@ -1029,52 +1064,54 @@ footer {
 <nav>
   <div class="nav-logo">ADIB CHABANI</div>
   <ul class="nav-links">
-    <li><a href="#experience">Expérience</a></li>
-    <li><a href="#education">Formation</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#chat">Ask the AI</a></li>
+    <li><a href="#experience" data-i18n="nav_exp">Experience</a></li>
+    <li><a href="#education" data-i18n="nav_edu">Education</a></li>
+    <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
+    <li><a href="#chat" data-i18n="nav_ai">Ask the AI</a></li>
   </ul>
   <div class="nav-right">
     <img class="nav-photo" src="photo.jpg" alt="Adib Chabani" width="40" height="40">
-    <a href="mailto:chabani-adib@hotmail.com?subject=Demande%20de%20CV" class="nav-cta nav-cv">Demander le CV →</a>
+    <button type="button" class="lang-toggle" id="langBtn" aria-label="Switch language">FR</button>
+    <a href="mailto:chabani-adib@hotmail.com?subject=CV%20request" class="nav-cta nav-cv" data-i18n="cv_btn">Request CV →</a>
   </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-eyebrow">Mobilité internationale · France · Moyen-Orient</div>
+  <div class="hero-eyebrow" data-i18n="eyebrow">Based in Vietnam · Open to relocate to Ho Chi Minh City or Hanoi</div>
 
   <div class="hero-name">
     <span class="line">ADIB</span>
     <span class="line">CHABANI</span>
   </div>
 
-  <p class="hero-tagline">
-    AMOA Project Manager &amp; Salesforce Consultant — 7 ans entre la finance, la transformation digitale et l'orchestration IA.
+  <p class="hero-tagline" data-i18n="tagline">
+    Business Analyst / Project Manager — Banking &amp; IT
   </p>
+  <p class="hero-summary" data-i18n="summary">5+ years of IT projects in banking and large corporates (Société Générale, La Banque Postale, EDF), banking performance control at UBS, and 4 years as Finance Manager leading the digitalisation of management tools.</p>
 
   <div class="hero-meta">
     <div class="meta-item">
-      <span class="meta-label">Certification</span>
-      <span class="meta-value">Salesforce ADM-201 · prévu oct. 2026</span>
+      <span class="meta-label" data-i18n="m_cert_l">Certification</span>
+      <span class="meta-value" data-i18n="m_cert_v">Salesforce Administrator (ADM-201) — in progress (2027)</span>
     </div>
     <div class="meta-item">
-      <span class="meta-label">Spécialités</span>
-      <span class="meta-value">AMOA · ITIL · Agile</span>
+      <span class="meta-label" data-i18n="m_spec_l">Specialities</span>
+      <span class="meta-value" data-i18n="m_spec_v">Business analysis · ITIL · Agile</span>
     </div>
     <div class="meta-item">
-      <span class="meta-label">Langues</span>
+      <span class="meta-label" data-i18n="m_lang_l">Languages</span>
       <span class="meta-value">FR · EN · AR</span>
     </div>
     <div class="meta-item">
-      <span class="meta-label">Expérience</span>
-      <span class="meta-value">+7 ans</span>
+      <span class="meta-label" data-i18n="m_exp_l">Experience</span>
+      <span class="meta-value" data-i18n="m_exp_v">5+ years in IT projects</span>
     </div>
   </div>
 
   <div class="hero-actions">
-    <a href="#chat" class="btn-gold"><span>💬 Poser une question à l'IA</span></a>
-    <a href="mailto:chabani-adib@hotmail.com" class="btn-outline">✉ Contact direct</a>
+    <a href="#chat" class="btn-gold"><span data-i18n="btn_ask">💬 Ask the AI a question</span></a>
+    <a href="mailto:chabani-adib@hotmail.com" class="btn-outline" data-i18n="btn_contact">✉ Contact directly</a>
   </div>
 
   <div class="scroll-hint">
@@ -1088,15 +1125,15 @@ footer {
   <div class="chat-section reveal">
     <div class="chat-layout">
       <div class="chat-intro">
-        <div class="section-label">Assistant IA</div>
-        <h3>Posez-moi<br>n'importe<br><em>quelle question</em></h3>
-        <p>Je connais le parcours, les compétences et les ambitions d'Adib. Je réponds en français ou en anglais selon votre préférence.</p>
+        <div class="section-label" data-i18n="chat_label">AI Assistant</div>
+        <h3 data-i18n="chat_h3">Ask me<br>any<br><em>question</em></h3>
+        <p data-i18n="chat_p">I know Adib's background, skills and goals. I answer in English or French, as you prefer.</p>
         <div class="suggest-grid">
-          <button class="suggest-item" onclick="ask('Quelle est son expérience en gestion de projet ?')">Expérience en gestion de projet</button>
-          <button class="suggest-item" onclick="ask('Parle-moi de sa certification Salesforce')">Certification Salesforce · examen oct. 2026</button>
-          <button class="suggest-item" onclick="ask('Quels secteurs a-t-il couverts ?')">Secteurs couverts (banque, énergie...)</button>
-          <button class="suggest-item" onclick="ask('What makes him a strong candidate?')">Why hire him? (EN)</button>
-          <button class="suggest-item" onclick="ask(`Quelle est sa vision sur l\'IA et l\'automatisation ?`)">Vision IA &amp; Automatisation</button>
+          <button class="suggest-item" data-q-en="What is his project management experience?" data-q-fr="Quelle est son expérience en gestion de projet ?" onclick="ask(this.getAttribute('data-q-'+LANG))" data-i18n="s1">Project management experience</button>
+          <button class="suggest-item" data-q-en="Tell me about his Salesforce certification" data-q-fr="Parle-moi de sa certification Salesforce" onclick="ask(this.getAttribute('data-q-'+LANG))" data-i18n="s2">Salesforce certification · in progress (2027)</button>
+          <button class="suggest-item" data-q-en="Which sectors has he worked in?" data-q-fr="Quels secteurs a-t-il couverts ?" onclick="ask(this.getAttribute('data-q-'+LANG))" data-i18n="s3">Sectors covered (banking, energy...)</button>
+          <button class="suggest-item" data-q-en="What makes him a strong candidate?" data-q-fr="Qu'est-ce qui fait de lui un bon candidat ?" onclick="ask(this.getAttribute('data-q-'+LANG))" data-i18n="s4">Why hire him?</button>
+          <button class="suggest-item" data-q-en="What is his view on AI and automation?" data-q-fr="Quelle est sa vision sur l'IA et l'automatisation ?" onclick="ask(this.getAttribute('data-q-'+LANG))" data-i18n="s5">View on AI &amp; automation</button>
         </div>
       </div>
 
@@ -1105,18 +1142,18 @@ footer {
           <div class="chat-identity">
             <div class="chat-ava">AC</div>
             <div class="chat-identity-info">
-              <h4>Assistant IA — Adib Chabani</h4>
-              <p><span class="live-dot"></span> En ligne · FR &amp; EN</p>
+              <h4 data-i18n="chat_name">AI Assistant — Adib Chabani</h4>
+              <p><span class="live-dot"></span> <span data-i18n="chat_status">Online · EN &amp; FR</span></p>
             </div>
           </div>
-          <div class="chat-lang">Bilingue</div>
+          <div class="chat-lang" data-i18n="chat_lang">Bilingual</div>
         </div>
 
         <div class="chat-feed" id="chatFeed">
           <div class="msg bot">
             <div class="msg-av">AC</div>
-            <div class="msg-bub">
-              Bonjour ! Je suis l'assistant IA d'Adib Chabani. Que souhaitez-vous savoir sur son parcours, ses compétences ou ses ambitions ?
+            <div class="msg-bub" data-i18n="chat_hello">
+              Hello! I'm Adib Chabani's AI assistant. What would you like to know about his background, skills or goals?
             </div>
           </div>
         </div>
@@ -1124,7 +1161,7 @@ footer {
         <div class="api-bar" id="apiBar" style="display:none"></div>
 
         <div class="chat-bottom">
-          <input type="text" class="chat-in" id="chatIn" placeholder="Posez votre question ici..." onkeydown="if(event.key==='Enter') send()" />
+          <input type="text" class="chat-in" id="chatIn" data-i18n-ph="placeholder" placeholder="Type your question here..." onkeydown="if(event.key==='Enter') send()" />
           <button class="chat-go" id="chatGo" onclick="send()">→</button>
         </div>
       </div>
@@ -1137,21 +1174,22 @@ footer {
   <div class="section-number">01</div>
   <div class="section-header reveal">
     <div>
-      <div class="section-label">Parcours</div>
-      <h2>Expérience</h2>
+      <div class="section-label" data-i18n="exp_label">Career</div>
+      <h2 data-i18n="exp_h2">Experience</h2>
     </div>
   </div>
 
   <div class="exp-grid reveal">
     <div class="exp-card">
-      <div class="exp-year">2022 – Aujourd'hui</div>
-      <div class="exp-role">Chief Financial Officer</div>
-      <div class="exp-company">Janismar</div>
+      <div class="exp-year">2022 – 2026</div>
+      <div class="exp-role" data-i18n="j_role">Finance Manager &amp; Digital Transformation Lead</div>
+      <div class="exp-company">Janismar · Casablanca</div>
       <ul class="exp-points">
-        <li>Définition des objectifs stratégiques et opérationnels</li>
-        <li>Création et suivi KPIs (coûts, productivité, rentabilité)</li>
-        <li>Reporting financier hebdomadaire et mensuel</li>
-        <li>Analyse rentabilité par centre de profit / client</li>
+        <li data-i18n="j1">Fleet management application (20 trucks) designed and delivered in-house, AI-assisted, used daily in production</li>
+        <li data-i18n="j2">Machine-learning forecasting module trained on company data and checked against actual results</li>
+        <li data-i18n="j3">KPI dashboards (costs, productivity, profitability)</li>
+        <li data-i18n="j4">Strategic and operational objectives; weekly and monthly financial reporting; profitability analysis by profit centre / client</li>
+        <li data-i18n="j5">Revenue +20% in 2025 vs 2024, the year after the application went live</li>
       </ul>
     </div>
 
@@ -1160,10 +1198,10 @@ footer {
       <div class="exp-role">Project Manager Consultant</div>
       <div class="exp-company">CGI · La Banque Postale · Paris</div>
       <ul class="exp-points">
-        <li>Refonte procédures gestion incidents CBK-CRC</li>
-        <li>Audits et études d'impact sur processus existants</li>
-        <li>Standardisation ITIL &amp; conduite du changement</li>
-        <li>Formation et accompagnement utilisateurs</li>
+        <li data-i18n="c1">Overhaul of CBK-CRC incident management procedures</li>
+        <li data-i18n="c2">Audits and impact studies on existing processes</li>
+        <li data-i18n="c3">ITIL standardisation &amp; change management</li>
+        <li data-i18n="c4">User training and team coaching</li>
       </ul>
     </div>
 
@@ -1172,9 +1210,11 @@ footer {
       <div class="exp-role">Business Analyst</div>
       <div class="exp-company">Amaris · Société Générale · La Défense</div>
       <ul class="exp-points">
-        <li>Rédaction user stories avec parties prenantes métier</li>
-        <li>Conception stratégies de test &amp; gestion UAT</li>
-        <li>Rapports d'homologation pour validation de release</li>
+        <li data-i18n="s_1">Credit-risk application for clients valued above €50M</li>
+        <li data-i18n="s_2">Interface between business users, the project team and the developers</li>
+        <li data-i18n="s_3">User stories written with business stakeholders</li>
+        <li data-i18n="s_4">Defined the test strategy and the UAT plan; wrote the acceptance reports.</li>
+        <li data-i18n="s_5">Homologation reports for release validation</li>
       </ul>
     </div>
 
@@ -1183,32 +1223,47 @@ footer {
       <div class="exp-role">Application Operations Lead · PM</div>
       <div class="exp-company">AUSY · EDF · Paris</div>
       <ul class="exp-points">
-        <li>Supervision multi-parties (Business, MOA, TMA, Architectes)</li>
-        <li>Déploiement application 450K+ utilisateurs</li>
-        <li>Budget, cadrage projet &amp; conduite du changement</li>
+        <li data-i18n="e1">Coordination of 5 stakeholders (business, MOA, TMA, operations, architecture)</li>
+        <li data-i18n="e2">Team of 8: 5 developers, 2 business experts, 1 architect</li>
+        <li data-i18n="e3">SLA monitoring of the outsourced maintenance provider (resolution times, availability, steering committees)</li>
+        <li data-i18n="e4">Application budget, maintenance contract included; project scoping &amp; change management</li>
+        <li data-i18n="e5">Change requests and impact studies (Jira)</li>
+        <li data-i18n="e6">Rollout to 450,000+ users</li>
         <li>Jira / Excel / SQL Server</li>
       </ul>
     </div>
 
     <div class="exp-card">
-      <div class="exp-year">2015 – 2016</div>
-      <div class="exp-role">Banking Performance Controller · Stage fin d'études MSc SKEMA</div>
-      <div class="exp-company">UBS Wealth Management · Paris</div>
+      <div class="exp-year">2016 – 2017</div>
+      <div class="exp-role">QA / Test Analyst</div>
+      <div class="exp-company">AUSY · Humanis · Paris</div>
       <ul class="exp-points">
-        <li>Analyse résultats financiers &amp; KPIs</li>
-        <li>Rapports mensuels produits structurés (EMTN)</li>
-        <li>Consolidation actif/passif · réconciliation SAP/FI</li>
+        <li data-i18n="q1">Integration test plans and test data sets</li>
+        <li data-i18n="q2">Functional testing</li>
+        <li data-i18n="q3">Defect tracking in an Agile team</li>
+        <li>SQL Server</li>
       </ul>
     </div>
 
     <div class="exp-card">
-      <div class="exp-year">2013 · American Business School</div>
+      <div class="exp-year">2015 – 2016</div>
+      <div class="exp-role">Banking Performance Controller</div>
+      <div class="exp-company">UBS Wealth Management · Paris</div>
+      <ul class="exp-points">
+        <li data-i18n="u1">Financial results analysis &amp; KPIs</li>
+        <li data-i18n="u2">Monthly structured-products reports (EMTN)</li>
+        <li data-i18n="u3">Asset/liability consolidation · SAP/FI reconciliation</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-year" data-i18n="h_year">2013 · American Business School</div>
       <div class="exp-role">Commercial Controller</div>
       <div class="exp-company">Hewlett Packard ES · Shanghai</div>
       <ul class="exp-points">
-        <li>Création dashboard de gestion</li>
-        <li>Analyse des écarts &amp; calcul bonus commerciaux</li>
-        <li>Reporting indicateurs de performance</li>
+        <li data-i18n="h1">Management dashboard creation</li>
+        <li data-i18n="h2">Variance analysis &amp; sales bonus calculation</li>
+        <li data-i18n="h3">Performance indicator reporting</li>
       </ul>
     </div>
   </div>
@@ -1221,21 +1276,21 @@ footer {
   <div class="section-number">01b</div>
   <div class="section-header reveal">
     <div>
-      <div class="section-label">Initiatives</div>
-      <h2>Projets</h2>
+      <div class="section-label" data-i18n="p_label">Initiatives</div>
+      <h2 data-i18n="p_h2">Projects</h2>
     </div>
   </div>
 
   <div class="exp-grid reveal">
     <div class="exp-card">
       <div class="exp-year">2026</div>
-      <div class="exp-role">POC Salesforce — IA &amp; gouvernance KYC</div>
-      <div class="exp-company">Initiative personnelle · 2026</div>
+      <div class="exp-role" data-i18n="k_role">Salesforce POC — AI governance for KYC</div>
+      <div class="exp-company" data-i18n="k_company">Personal initiative · Scoping complete, development in progress</div>
       <ul class="exp-points">
-        <li>Conception d'un Flow Salesforce automatisant le processus KYC / LCB-FT pour une structure financière</li>
-        <li>Intégration de règles de conformité réglementaire directement dans les étapes du Flow</li>
-        <li>Exploration d'une couche IA pour la détection d'anomalies et la priorisation des alertes</li>
-        <li>Objectif : démontrer la valeur d'un CRM Salesforce comme outil de gouvernance des risques</li>
+        <li data-i18n="k1">A Salesforce Screen Flow that calls an AI model (Claude API) in a governed way to check KYC file completeness, give a risk level and recommend an action</li>
+        <li data-i18n="k2">Governance by design: field-level security respected, no personal data sent to the model, secure authentication (Named Credential), audit log of every AI call</li>
+        <li data-i18n="k3">Decision support only: a human takes the decision. Synthetic test data</li>
+        <li data-i18n="k4">Goal: show how an AI call can be controlled and audited inside Salesforce</li>
       </ul>
     </div>
 
@@ -1262,29 +1317,29 @@ footer {
   <div class="section-number">02</div>
   <div class="section-header reveal">
     <div>
-      <div class="section-label">Diplômes &amp; Certifications</div>
-      <h2>Formation</h2>
+      <div class="section-label" data-i18n="ed_label">Degrees &amp; Certifications</div>
+      <h2 data-i18n="ed_h2">Education</h2>
     </div>
   </div>
 
   <div class="exp-grid reveal">
     <div class="exp-card">
-      <div class="exp-year">Examen · oct. 2026</div>
+      <div class="exp-year" data-i18n="a_year">In progress · 2027</div>
       <div class="exp-role">Salesforce Administrator (ADM-201)</div>
-      <div class="exp-company">Examen prévu fin octobre 2026 · Salesforce</div>
+      <div class="exp-company" data-i18n="a_company">In progress (2027) · Salesforce</div>
       <ul class="exp-points">
-        <li>Configuration, automatisation et gestion CRM</li>
-        <li>Flows, rapports, tableaux de bord</li>
+        <li data-i18n="a1">CRM configuration, automation and administration</li>
+        <li data-i18n="a2">Flows, reports, dashboards</li>
       </ul>
     </div>
 
     <div class="exp-card">
       <div class="exp-year">2016</div>
-      <div class="exp-role">MSc Audit, Contrôle de Gestion &amp; SI</div>
+      <div class="exp-role" data-i18n="sk_role">MSc Audit, Management Control &amp; Information Systems</div>
       <div class="exp-company">SKEMA Business School · La Défense Paris</div>
       <ul class="exp-points">
-        <li>Spécialisation Audit &amp; Systèmes d'Information</li>
-        <li>Mémoire : La méthode ABC en contrôle de gestion bancaire</li>
+        <li data-i18n="sk1">Specialisation in Audit &amp; Information Systems</li>
+        <li data-i18n="sk2">Thesis: the ABC method in banking management control</li>
       </ul>
     </div>
 
@@ -1293,18 +1348,18 @@ footer {
       <div class="exp-role">BBA International Business</div>
       <div class="exp-company">American Business School · Paris</div>
       <ul class="exp-points">
-        <li>Bachelor Administration des Affaires</li>
-        <li>Spécialisation Business International</li>
+        <li data-i18n="ab1">Bachelor in Business Administration</li>
+        <li data-i18n="ab2">International Business specialisation</li>
       </ul>
     </div>
 
     <div class="exp-card">
       <div class="exp-year">2009</div>
       <div class="exp-role">Business Administration</div>
-      <div class="exp-company">Université Jiaotong · Shanghai Chine</div>
+      <div class="exp-company" data-i18n="sj_company">Shanghai Jiao Tong University · Shanghai, China</div>
       <ul class="exp-points">
-        <li>Undergraduate Program en Administration des Affaires</li>
-        <li>Immersion internationale — Chine</li>
+        <li data-i18n="sj1">Undergraduate program in Business Administration</li>
+        <li data-i18n="sj2">International immersion — China</li>
       </ul>
     </div>
   </div>
@@ -1317,8 +1372,8 @@ footer {
   <div class="section-number">03</div>
   <div class="section-header reveal">
     <div>
-      <div class="section-label">Compétences</div>
-      <h2>Expertise</h2>
+      <div class="section-label" data-i18n="sk_label">Skills</div>
+      <h2 data-i18n="sk_h2">Expertise</h2>
     </div>
   </div>
 
@@ -1327,7 +1382,7 @@ footer {
       <div class="skill-icon">☁️</div>
       <div class="skill-name">Salesforce &amp; CRM</div>
       <div class="skill-list">
-        <span>ADM-201 (oct. 2026)</span>
+        <span data-i18n="sf1">ADM-201 (in progress, 2027)</span>
         <span>Configuration</span>
         <span>Flows</span>
         <span>Reports</span>
@@ -1335,7 +1390,7 @@ footer {
     </div>
     <div class="skill-col">
       <div class="skill-icon">🤖</div>
-      <div class="skill-name">IA &amp; Automatisation</div>
+      <div class="skill-name" data-i18n="ai_name">AI &amp; Automation</div>
       <div class="skill-list">
         <span>Orchestration</span>
         <span>API Integration</span>
@@ -1344,9 +1399,9 @@ footer {
     </div>
     <div class="skill-col">
       <div class="skill-icon">📋</div>
-      <div class="skill-name">Gestion Projet</div>
+      <div class="skill-name" data-i18n="pm_name">Project Management</div>
       <div class="skill-list">
-        <span>AMOA</span>
+        <span>Business analysis</span>
         <span>Agile/Scrum</span>
         <span>ITIL</span>
         <span>Jira</span>
@@ -1364,7 +1419,7 @@ footer {
     </div>
     <div class="skill-col">
       <div class="skill-icon">🧪</div>
-      <div class="skill-name">Analyse &amp; Tests</div>
+      <div class="skill-name" data-i18n="qa_name">Analysis &amp; Testing</div>
       <div class="skill-list">
         <span>Business Analysis</span>
         <span>UAT</span>
@@ -1374,11 +1429,11 @@ footer {
     </div>
     <div class="skill-col">
       <div class="skill-icon">🌍</div>
-      <div class="skill-name">Langues</div>
+      <div class="skill-name" data-i18n="lg_name">Languages</div>
       <div class="skill-list">
-        <span>Français · natif</span>
-        <span>English · fluent</span>
-        <span>Arabe · pro</span>
+        <span data-i18n="lg1">French — native</span>
+        <span data-i18n="lg2">English — fluent</span>
+        <span data-i18n="lg3">Moroccan Arabic — native (spoken)</span>
       </div>
     </div>
   </div>
@@ -1387,17 +1442,110 @@ footer {
 <footer>
   <div class="footer-logo">ADIB<br>CHABANI</div>
   <div class="footer-center">
-    <p>AMOA · Salesforce ADM-201 (oct. 2026) · IA &amp; Automatisation</p>
-    <p style="margin-top:0.5rem;opacity:0.4">France · Moyen-Orient · 2026</p>
+    <p>Business Analyst / Project Manager · Banking &amp; IT</p>
   </div>
   <div class="footer-contact">
     <a href="mailto:chabani-adib@hotmail.com">chabani-adib@hotmail.com</a>
-    <a href="tel:+33178569560">+33 1 78 56 95 60</a>
-    <a href="tel:+212661400258">+212 661 400 258</a>
+    <a href="tel:+212661400258">+212 661 400 258 · WhatsApp</a>
   </div>
 </footer>
 
 <script>
+// ===== LANGUAGE (English by default, French on demand) =====
+const FR = {
+  nav_exp: `Expérience`, nav_edu: `Formation`, nav_skills: `Compétences`, nav_ai: `Demander à l'IA`,
+  cv_btn: `Demander le CV →`,
+  eyebrow: `Basé au Vietnam · Prêt à s'installer à Hô Chi Minh-Ville ou Hanoï`,
+  tagline: `Business Analyst / Chef de projet — Banque &amp; IT`,
+  summary: `Plus de 5 ans de projets IT dans la banque et les grands groupes (Société Générale, La Banque Postale, EDF), contrôle de performance bancaire chez UBS, et 4 ans comme Finance Manager à piloter la digitalisation des outils de gestion.`,
+  m_cert_l: `Certification`, m_cert_v: `Salesforce Administrator (ADM-201) — en cours (2027)`,
+  m_spec_l: `Spécialités`, m_spec_v: `Analyse métier · ITIL · Agile`,
+  m_lang_l: `Langues`, m_exp_l: `Expérience`, m_exp_v: `5+ ans en projets IT`,
+  btn_ask: `💬 Poser une question à l'IA`, btn_contact: `✉ Contact direct`,
+  chat_label: `Assistant IA`,
+  chat_h3: `Posez-moi<br>n'importe<br><em>quelle question</em>`,
+  chat_p: `Je connais le parcours, les compétences et les ambitions d'Adib. Je réponds en français ou en anglais selon votre préférence.`,
+  s1: `Expérience en gestion de projet`, s2: `Certification Salesforce · en cours (2027)`, s3: `Secteurs couverts (banque, énergie...)`, s4: `Pourquoi le recruter ?`, s5: `Vision IA &amp; Automatisation`,
+  chat_name: `Assistant IA — Adib Chabani`, chat_status: `En ligne · FR &amp; EN`, chat_lang: `Bilingue`,
+  chat_hello: `Bonjour ! Je suis l'assistant IA d'Adib Chabani. Que souhaitez-vous savoir sur son parcours, ses compétences ou ses ambitions ?`,
+  placeholder: `Posez votre question ici...`,
+  exp_label: `Parcours`, exp_h2: `Expérience`,
+  j_role: `Finance Manager &amp; Responsable de la transformation digitale`,
+  j1: `Application de gestion de flotte (20 camions) conçue et livrée en interne, assistée par IA, utilisée chaque jour en production`,
+  j2: `Module de prévision par machine learning entraîné sur les données de l'entreprise et vérifié par rapport aux résultats réels`,
+  j3: `Tableaux de bord de KPI (coûts, productivité, rentabilité)`,
+  j4: `Objectifs stratégiques et opérationnels ; reporting financier hebdomadaire et mensuel ; analyse de rentabilité par centre de profit / client`,
+  j5: `Chiffre d'affaires +20 % en 2025 par rapport à 2024, l'année suivant la mise en service de l'application`,
+  c1: `Refonte des procédures de gestion des incidents CBK-CRC`,
+  c2: `Audits et études d'impact sur les processus existants`,
+  c3: `Standardisation ITIL &amp; conduite du changement`,
+  c4: `Formation des utilisateurs et accompagnement des équipes`,
+  s_1: `Application de risque crédit pour des clients valorisés à plus de 50 M€`,
+  s_2: `Interface entre les utilisateurs métier, l'équipe projet et les développeurs`,
+  s_3: `Rédaction de user stories avec les parties prenantes métier`,
+  s_4: `Conception de la stratégie de test et du plan de recette ; rédaction des procès-verbaux de recette.`,
+  s_5: `Rapports d'homologation pour la validation des releases`,
+  e1: `Coordination de 5 parties prenantes (métier, MOA, TMA, exploitation, architecture)`,
+  e2: `Équipe de 8 personnes : 5 développeurs, 2 experts métier, 1 architecte`,
+  e3: `Suivi des SLA du prestataire de maintenance externalisé (délais de résolution, disponibilité, comités de pilotage)`,
+  e4: `Budget applicatif, contrat de maintenance inclus ; cadrage projet &amp; conduite du changement`,
+  e5: `Demandes de changement et études d'impact (Jira)`,
+  e6: `Déploiement auprès de plus de 450 000 utilisateurs`,
+  q1: `Plans de tests d'intégration et jeux de données de test`,
+  q2: `Tests fonctionnels`,
+  q3: `Suivi des anomalies dans une équipe Agile`,
+  u1: `Analyse des résultats financiers &amp; KPIs`,
+  u2: `Rapports mensuels sur les produits structurés (EMTN)`,
+  u3: `Consolidation actif/passif · réconciliation SAP/FI`,
+  h_year: `2013 · American Business School`,
+  h1: `Création d'un tableau de bord de gestion`,
+  h2: `Analyse des écarts &amp; calcul des bonus commerciaux`,
+  h3: `Reporting des indicateurs de performance`,
+  p_label: `Initiatives`, p_h2: `Projets`,
+  k_role: `POC Salesforce — IA &amp; gouvernance KYC`,
+  k_company: `Initiative personnelle · Cadrage terminé, développement en cours`,
+  k1: `Un Screen Flow Salesforce qui appelle un modèle d'IA (API Claude) de façon gouvernée pour vérifier la complétude d'un dossier KYC, donner un niveau de risque et recommander une action`,
+  k2: `Gouvernance dès la conception : sécurité au niveau des champs respectée, aucune donnée personnelle envoyée au modèle, authentification sécurisée (Named Credential), journal d'audit de chaque appel IA`,
+  k3: `Aide à la décision uniquement : c'est un humain qui décide. Données de test synthétiques`,
+  k4: `Objectif : montrer comment un appel IA peut être contrôlé et audité dans Salesforce`,
+  ed_label: `Diplômes &amp; Certifications`, ed_h2: `Formation`,
+  a_year: `En cours · 2027`, a_company: `En cours (2027) · Salesforce`,
+  a1: `Configuration, automatisation et administration CRM`, a2: `Flows, rapports, tableaux de bord`,
+  sk_role: `MSc Audit, Contrôle de Gestion &amp; SI`,
+  sk1: `Spécialisation Audit &amp; Systèmes d'Information`,
+  sk2: `Mémoire : la méthode ABC en contrôle de gestion bancaire`,
+  ab1: `Bachelor Administration des Affaires`, ab2: `Spécialisation Business International`,
+  sj_company: `Shanghai Jiao Tong University · Shanghai, Chine`,
+  sj1: `Undergraduate Program en Administration des Affaires`, sj2: `Immersion internationale — Chine`,
+  sk_label: `Compétences`, sk_h2: `Expertise`,
+  sf1: `ADM-201 (en cours, 2027)`,
+  ai_name: `IA &amp; Automatisation`, pm_name: `Gestion de projet`, qa_name: `Analyse &amp; Tests`, lg_name: `Langues`,
+  lg1: `Français — langue maternelle`, lg2: `Anglais — courant`, lg3: `Arabe marocain — langue maternelle (oral)`
+};
+const TITLE = {
+  en: 'Adib Chabani — Business Analyst / Project Manager · Banking & IT',
+  fr: 'Adib Chabani — Business Analyst / Chef de projet · Banque & IT'
+};
+let LANG = 'en';
+
+function applyLang(l) {
+  LANG = l;
+  document.documentElement.lang = l;
+  document.title = TITLE[l];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    if (!('en' in el.dataset)) el.dataset.en = el.innerHTML;
+    el.innerHTML = (l === 'fr') ? FR[el.dataset.i18n] : el.dataset.en;
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    if (!('en' in el.dataset)) el.dataset.en = el.getAttribute('placeholder');
+    el.setAttribute('placeholder', (l === 'fr') ? FR[el.dataset.i18nPh] : el.dataset.en);
+  });
+  const btn = document.getElementById('langBtn');
+  btn.textContent = (l === 'en') ? 'FR' : 'EN';
+  btn.setAttribute('aria-label', l === 'en' ? 'Passer en français' : 'Switch to English');
+}
+document.getElementById('langBtn').addEventListener('click', () => applyLang(LANG === 'en' ? 'fr' : 'en'));
+
 // CURSOR
 const cur = document.getElementById('cursor');
 const ring = document.getElementById('cursor-ring');
@@ -1462,17 +1610,6 @@ const obs = new IntersectionObserver(entries => {
 }, { threshold: 0.08 });
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-// CHAT
-
-const demos = {
-  projet: "Adib a +7 ans d'expérience en gestion de projet AMOA. Il a piloté le déploiement d'une application EDF pour 450K+ utilisateurs et redessiné les procédures d'incidents à La Banque Postale selon ITIL. Il maîtrise Agile/Scrum, le change management et Jira.",
-  salesforce: "Adib est certifié Salesforce ADM-201 (2025). Il combine cette expertise CRM avec +7 ans de transformation digitale et gestion de projet — un profil rare qui permet de comprendre à la fois les besoins métier et la configuration technique Salesforce.",
-  banque: "Adib a travaillé chez UBS Wealth Management (contrôle performance, EMTN, SAP/FI), La Banque Postale (PM/ITIL) et Société Générale (Business Analyst). Le secteur financier est au cœur de son parcours.",
-  ia: "Adib est passionné par l'IA et l'automatisation. Il explore activement l'orchestration IA et les outils comme Claude API pour construire des systèmes automatisés — ce site en est un exemple concret !",
-  skills: "Adib's key skills: Salesforce ADM-201, AMOA project management, Agile/Scrum & ITIL, business analysis, financial controlling (SAP/FI, KPIs), change management, SQL & Jira. Trilingual: French, English, Arabic. Based in Paris.",
-  default: "Adib a un profil hybride rare : finance, gestion de projet grands comptes, certification Salesforce et passion pour l'IA. Pour en savoir plus, contactez-le directement à chabani-adib@hotmail.com"
-};
-
 // AUTOPLAY BACKGROUND VIDEO
 (function() {
   const bgv = document.getElementById('bgVideo');
@@ -1533,16 +1670,7 @@ function closeVideoModal() {
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVideoModal(); });
 
-function getDemo(q) {
-  const l = q.toLowerCase();
-  if (l.includes('projet') || l.includes('project') || l.includes('management') || l.includes('amoa')) return demos.projet;
-  if (l.includes('salesforce') || l.includes('crm') || l.includes('adm')) return demos.salesforce;
-  if (l.includes('banque') || l.includes('bank') || l.includes('finance') || l.includes('ubs')) return demos.banque;
-  if (l.includes('ia') || l.includes('ai') || l.includes('automat') || l.includes('intelligence')) return demos.ia;
-  if (l.includes('skill') || l.includes('comp') || l.includes('expertise') || l.includes('candidate')) return demos.skills;
-  return demos.default;
-}
-
+// CHAT
 let history = [];
 let busy = false;
 
@@ -1578,7 +1706,7 @@ async function send() {
     const res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: history })
+      body: JSON.stringify({ messages: history, lang: LANG })
     });
     if (!res.ok) throw new Error('chat api ' + res.status);
     const data = await res.json();
@@ -1589,13 +1717,17 @@ async function send() {
     document.getElementById('apiBar').style.display = 'none';
   } catch(e) {
     removeDots();
-    addMsg('Une erreur est survenue. Merci de réessayer dans quelques secondes.', 'bot');
+    addMsg(LANG === 'fr'
+      ? 'Une erreur est survenue. Merci de réessayer dans quelques secondes.'
+      : 'Something went wrong. Please try again in a few seconds.', 'bot');
   }
   busy = false;
   document.getElementById('chatGo').disabled = false;
 }
 
 function ask(q) { document.getElementById('chatIn').value = q; send(); }
+
+applyLang('en');
 </script>
 </body>
 </html>
